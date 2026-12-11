@@ -1,0 +1,19 @@
+\section{Results}
+\label{sec:results}
+
+Refer to figures and tables with \verb|\cref|, which writes the word for you:
+\cref{fig:example} shows an example figure and \cref{tab:characteristics}
+summarises the cohort.
+
+\begin{figure}[tbp]
+  \centering
+  % Put your file in figures/ and give its name without the folder, e.g.
+  % \includegraphics[width=\linewidth]{fig1-overview}
+  % PDF for plots and drawings, PNG or JPG (300 dpi or more) for images.
+  \includegraphics[width=0.6\linewidth]{example-image-a}
+  \caption{\textbf{Short title of the figure.} Longer legend explaining
+  panels, symbols and statistics. Data are mean $\pm$ SD, $n = 3$.}
+  \label{fig:example}
+\end{figure}
+
+\input{tables/table1}

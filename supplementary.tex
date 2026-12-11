@@ -1,0 +1,32 @@
+% =====================================================================
+%  supplementary.tex  --  supplementary information (separate PDF)
+%  Figures and tables are numbered S1, S2, ...
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\newif\ifsubmission \submissionfalse
+\newif\ifcomments   \commentstrue
+\input{setup/preamble}
+\input{setup/macros}
+\input{setup/metadata}
+
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thesection}{S\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\title{\textbf{Supplementary Information}\\[0.5em]\large Title of the manuscript}
+
+\begin{document}
+\maketitle
+
+\section{Supplementary methods}
+Extra detail that does not fit in the main text.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.5\linewidth]{example-image-b}
+  \caption{\textbf{Supplementary figure title.} Legend.}
+  \label{fig:s-example}
+\end{figure}
+
+\printbibliography
+\end{document}

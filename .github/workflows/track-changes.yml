@@ -1,0 +1,38 @@
+# Makes a tracked-changes PDF (latexdiff) comparing the current text with an
+# earlier version, e.g. the submitted one. Journals often ask for this with a
+# revision.  Run it from: Actions tab -> "Track changes PDF" -> Run workflow,
+# and type the tag or commit to compare against (e.g. submitted-v1).
+name: Track changes PDF
+
+on:
+  workflow_dispatch:
+    inputs:
+      compare_to:
+        description: "Earlier version to compare with (tag, branch or commit)"
+        required: true
+        default: "submitted-v1"
+
+jobs:
+  diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Check out the earlier version into old/
+        env:
+          COMPARE_TO: ${{ inputs.compare_to }}
+        run: git worktree add --detach old "$COMPARE_TO"
+
+      - name: Run latexdiff and compile
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: diff.tex
+          pre_compile: latexdiff --flatten --math-markup=whole old/main.tex main.tex > diff.tex
+
+      - name: Upload tracked-changes PDF
+        uses: actions/upload-artifact@v7
+        with:
+          name: tracked-changes-vs-${{ inputs.compare_to }}
+          path: diff.pdf

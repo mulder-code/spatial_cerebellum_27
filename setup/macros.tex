@@ -1,0 +1,22 @@
+% =====================================================================
+%  setup/macros.tex  --  shortcuts for this paper
+% =====================================================================
+
+% ---- Co-author comments ------------------------------------------------
+% One coloured comment command per author. Add a line per co-author:
+%   \newcommand{\xy}[1]{\todo[inline,color=green!20]{\textbf{XY:} #1}}
+% Comments disappear from the PDF when \commentsfalse is set in main.tex.
+\newcommand{\ab}[1]{\todo[inline,color=blue!15]{\textbf{AB:} #1}}
+\newcommand{\note}[1]{\todo[inline,color=yellow!40]{#1}}
+
+% Mark text that still needs a source
+\newcommand{\citeneeded}{\textsuperscript{\textcolor{red}{[cite]}}}
+
+% ---- Common notation -----------------------------------------------------
+\newcommand{\invitro}{\textit{in vitro}}
+\newcommand{\invivo}{\textit{in vivo}}
+\newcommand{\eg}{e.g.,\ }
+\newcommand{\ie}{i.e.,\ }
+\newcommand{\pval}[1]{\textit{P}\,=\,#1}       % \pval{0.03}
+\newcommand{\plt}[1]{\textit{P}\,<\,#1}        % \plt{0.001}
+\newcommand{\gene}[1]{\textit{#1}}             % \gene{TP53}

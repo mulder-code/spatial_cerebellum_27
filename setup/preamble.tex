@@ -1,0 +1,76 @@
+% =====================================================================
+%  setup/preamble.tex  --  packages and layout
+%  Change this file once per paper only if the journal requires it.
+% =====================================================================
+
+% ---- Encoding and fonts -----------------------------------------------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}       % harmless on modern LaTeX, needed on old
+\usepackage{lmodern}
+\usepackage[english]{babel}
+\usepackage{microtype}
+\usepackage{csquotes}         % recommended by biblatex
+
+% ---- Page layout -------------------------------------------------------
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{setspace}
+\usepackage{lineno}
+\ifsubmission
+  \doublespacing
+  \linenumbers
+  \modulolinenumbers[1]
+\else
+  \onehalfspacing
+\fi
+
+% ---- Authors and affiliations ------------------------------------------
+\usepackage{authblk}
+\renewcommand\Affilfont{\small}
+
+% ---- Maths, units, symbols --------------------------------------------
+\usepackage{amsmath,amssymb}
+\usepackage{siunitx}              % \qty{5}{\milli\gram}, \num{1.2e-3}
+\sisetup{separate-uncertainty = true, range-phrase = --}
+
+% ---- Figures and tables ------------------------------------------------
+\usepackage{graphicx}
+\graphicspath{{figures/}}
+\usepackage{booktabs}             % \toprule \midrule \bottomrule
+\usepackage{tabularx}
+\usepackage{multirow}
+\usepackage{threeparttable}       % table footnotes
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{subcaption}
+\usepackage{float}
+
+% ---- Lists -------------------------------------------------------------
+\usepackage{enumitem}
+
+% ---- Colour and comments -----------------------------------------------
+\usepackage{xcolor}
+\setlength{\marginparwidth}{2cm}
+\usepackage[textsize=footnotesize]{todonotes}
+\ifcomments\else
+  \renewcommand{\todo}[2][]{}
+  \renewcommand{\missingfigure}[2][]{}
+\fi
+
+% ---- Bibliography ------------------------------------------------------
+% Numeric citations in order of appearance [1], [2-4]: the common
+% biomedical (Vancouver-like) style. To use the strict Vancouver style
+% replace "style=numeric-comp" with "style=vancouver".
+% For author-year (Harvard) use "style=authoryear, sorting=nyt".
+\usepackage[
+  backend=biber,
+  style=numeric-comp,
+  sorting=none,
+  maxbibnames=6, minbibnames=3,   % "et al." after 6 authors
+  giveninits=true,
+  uniquename=init,
+  doi=true, url=false, isbn=false, eprint=false
+]{biblatex}
+\addbibresource{references/references.bib}
+
+% ---- Links (load late) -------------------------------------------------
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}   % \cref{fig:x} -> "Figure 1"

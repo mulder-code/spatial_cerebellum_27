@@ -1,0 +1,65 @@
+% =====================================================================
+%  response/response.tex  --  point-by-point response to reviewers
+%  Build from the repository root:  latexmk response/response.tex
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{parskip}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{reviewer}{RGB}{90,90,90}
+\newcounter{point}[section]
+\newcommand{\reviewer}[1]{\section*{Reviewer #1}\setcounter{point}{0}}
+\newenvironment{comment}
+  {\stepcounter{point}\par\noindent\textbf{Comment \arabic{point}.}\itshape\color{reviewer}\ }
+  {\par}
+\newenvironment{reply}
+  {\par\noindent\textbf{Response:}\ }
+  {\par\medskip}
+\newenvironment{change}
+  {\par\noindent\textbf{Change in the manuscript:}\begin{quote}\color{blue!60!black}}
+  {\end{quote}}
+
+\begin{document}
+
+\noindent Stockholm, \today
+
+\noindent Dear Editor,
+
+Thank you for the opportunity to revise our manuscript
+``\emph{Title of the manuscript}'' (ID: XXXX). We thank the reviewers for
+their comments. Below we reply point by point; reviewer comments are in
+grey italics and changes to the manuscript in blue. Line numbers refer
+to the revised manuscript.
+
+\reviewer{1}
+
+\begin{comment}
+Paste the reviewer's comment here.
+\end{comment}
+\begin{reply}
+Our reply.
+\end{reply}
+\begin{change}
+Quoted new text (page X, lines Y--Z).
+\end{change}
+
+\reviewer{2}
+
+\begin{comment}
+Next comment.
+\end{comment}
+\begin{reply}
+Our reply.
+\end{reply}
+
+\bigskip
+\noindent Yours sincerely,\\
+Corresponding author, on behalf of all authors
+
+\end{document}

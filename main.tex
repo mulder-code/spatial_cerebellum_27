@@ -1,0 +1,39 @@
+% =====================================================================
+%  main.tex  --  root file of the manuscript
+%  Build:  latexmk            (uses the settings in .latexmkrc)
+%  Clean:  latexmk -c
+% =====================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---- Switches ---------------------------------------------------------
+% Submission mode: double spacing + line numbers, as most biomedical
+% journals ask for. Set to \submissionfalse for a compact draft.
+\newif\ifsubmission
+\submissiontrue
+
+% Show inline comments (\todo, \ab{...} etc.). Set to \commentsfalse to
+% hide every comment, e.g. before sending a clean PDF to a journal.
+\newif\ifcomments
+\commentstrue
+
+\input{setup/preamble}
+\input{setup/macros}
+\input{setup/metadata}
+
+\begin{document}
+
+\maketitle
+\input{sections/00-abstract}
+
+\input{sections/01-introduction}
+\input{sections/02-methods}
+\input{sections/03-results}
+\input{sections/04-discussion}
+
+\input{sections/05-declarations}
+
+\printbibliography[heading=bibintoc]
+
+\input{sections/06-figure-legends}
+
+\end{document}
