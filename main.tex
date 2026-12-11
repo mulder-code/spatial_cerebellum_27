@@ -1,18 +1,20 @@
 % =====================================================================
 %  main.tex  --  root file of the manuscript
+%  Target journal: Cell or Neuron (Cell Press research article)
 %  Build:  latexmk            (uses the settings in .latexmkrc)
 %  Clean:  latexmk -c
+%  Check Cell Press limits:  python3 scripts/check-cellpress.py
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 
 % ---- Switches ---------------------------------------------------------
-% Submission mode: double spacing + line numbers, as most biomedical
-% journals ask for. Set to \submissionfalse for a compact draft.
+% Submission mode: double spacing + line numbers, as Cell Press asks for.
+% Set to \submissionfalse for a compact draft.
 \newif\ifsubmission
 \submissiontrue
 
-% Show inline comments (\todo, \ab{...} etc.). Set to \commentsfalse to
-% hide every comment, e.g. before sending a clean PDF to a journal.
+% Show inline comments (\todo, \ab{...}, \placeholder{...}). Set to
+% \commentsfalse to hide them, e.g. before sending a clean PDF.
 \newif\ifcomments
 \commentstrue
 
@@ -22,18 +24,27 @@
 
 \begin{document}
 
+% ---- Title page and submission items ----------------------------------
+% Cell Press asks for Highlights, the eTOC blurb and the graphical abstract
+% as separate items in Editorial Manager; they are kept here so co-authors
+% can edit them with the text.
 \maketitle
-\input{sections/00-abstract}
+\input{sections/00-summary}
+\input{sections/00-submission-items}
 
+% ---- Main text (Cell Press order) -------------------------------------
 \input{sections/01-introduction}
-\input{sections/02-methods}
-\input{sections/03-results}
-\input{sections/04-discussion}
+\input{sections/02-results}
+\input{sections/03-discussion}      % includes "Limitations of the study"
+\input{sections/04-resource-availability}
+\input{sections/05-declarations}    % Acknowledgments ... Declaration of interests
+\input{sections/06-supplemental-information}
 
-\input{sections/05-declarations}
+% One reference list for main text, legends and STAR Methods, numbered
+% in order of first citation.
+\printbibliography[title={References}]
 
-\printbibliography[heading=bibintoc]
-
-\input{sections/06-figure-legends}
+\input{sections/07-figures}         % main figure titles and legends
+\input{sections/08-star-methods}    % incl. Key Resources Table
 
 \end{document}

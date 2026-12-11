@@ -20,6 +20,10 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
+      - name: Check Cell Press length limits
+        run: python3 scripts/check-cellpress.py
+        continue-on-error: true
+
       - name: Compile LaTeX
         uses: xu-cheng/latex-action@v4
         with:

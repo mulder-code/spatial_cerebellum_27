@@ -20,3 +20,18 @@
 \newcommand{\pval}[1]{\textit{P}\,=\,#1}       % \pval{0.03}
 \newcommand{\plt}[1]{\textit{P}\,<\,#1}        % \plt{0.001}
 \newcommand{\gene}[1]{\textit{#1}}             % \gene{TP53}
+
+% ---- Cell Press helpers ---------------------------------------------------
+% Outline text still to be written: grey italic in brackets. Always shown,
+% so nothing unfinished slips into a submitted PDF; the build log warns
+% once per placeholder ("Placeholder text remains").
+\newcommand{\placeholder}[1]{\leavevmode{\color{gray}\itshape[#1]}\PackageWarning{manuscript}{Placeholder text remains}}
+% Panel letters in legends: \panel{A} -> bold "(A)"
+\newcommand{\panel}[1]{\textbf{(#1)}}
+% Figure and panel in the text: \figref{fig:overview}{A} -> "Figure 1A"
+\newcommand{\figref}[2]{\cref{#1}#2}
+% Category row in the Key Resources Table
+\newcommand{\krtcategory}[1]{\multicolumn{3}{@{}l}{\textbf{#1}}\\}
+% Show the Highlights / eTOC / graphical abstract page in main.pdf
+\newif\ifshowsubmissionitems
+\showsubmissionitemstrue
