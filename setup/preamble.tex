@@ -1,13 +1,14 @@
 % =====================================================================
 %  setup/preamble.tex  --  packages and layout
-%  Change this file once per paper only if the journal requires it.
+%  Set up for Cell Press (Cell, Neuron): American English, unnumbered
+%  headings, numbered superscript citations, Cell Press reference list.
 % =====================================================================
 
 % ---- Encoding and fonts -----------------------------------------------
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}       % harmless on modern LaTeX, needed on old
 \usepackage{lmodern}
-\usepackage[english]{babel}
+\usepackage[american]{babel}     % Cell Press uses American spelling
 \usepackage{microtype}
 \usepackage{csquotes}         % recommended by biblatex
 
@@ -38,10 +39,15 @@
 \usepackage{booktabs}             % \toprule \midrule \bottomrule
 \usepackage{tabularx}
 \usepackage{multirow}
+\usepackage{longtable}             % Key Resources Table over pages
 \usepackage{threeparttable}       % table footnotes
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[font=small,labelfont=bf,labelsep=period,justification=raggedright,singlelinecheck=false]{caption}
 \usepackage{subcaption}
 \usepackage{float}
+
+% ---- Headings ---------------------------------------------------------
+% Cell Press headings are not numbered.
+\setcounter{secnumdepth}{0}
 
 % ---- Lists -------------------------------------------------------------
 \usepackage{enumitem}
@@ -55,21 +61,56 @@
   \renewcommand{\missingfigure}[2][]{}
 \fi
 
-% ---- Bibliography ------------------------------------------------------
-% Numeric citations in order of appearance [1], [2-4]: the common
-% biomedical (Vancouver-like) style. To use the strict Vancouver style
-% replace "style=numeric-comp" with "style=vancouver".
-% For author-year (Harvard) use "style=authoryear, sorting=nyt".
+% ---- Bibliography: Cell Press style ------------------------------------
+% In the text: superscript numbers in order of first citation, placed
+% after punctuation (write "...cerebellum\cite{key}." and LaTeX gives
+% "...cerebellum.1"). Reference list: numbered, all authors up to 10 then
+% "et al.", "Surname, A.B., and Surname, C.D. (Year). Title. Journal
+% Volume, pages. https://doi.org/...". Cell Press has used numbered
+% references since 2022; production re-formats the details anyway.
 \usepackage[
   backend=biber,
-  style=numeric-comp,
+  bibstyle=authoryear,  % gives "Authors (Year). Title." order
+  citestyle=numeric-comp,
+  labelnumber=true,
   sorting=none,
-  maxbibnames=6, minbibnames=3,   % "et al." after 6 authors
-  giveninits=true,
-  uniquename=init,
+  autocite=superscript,
+  maxbibnames=10, minbibnames=10,
+  maxcitenames=2, mincitenames=1,
+  giveninits=true, terseinits=false,
+  uniquename=false, uniquelist=false,
+  dashed=false,
   doi=true, url=false, isbn=false, eprint=false
 ]{biblatex}
 \addbibresource{references/references.bib}
+\let\cite\autocite                 % \cite{key} -> superscript number
+
+% Reference list as a numbered list "1. Author, A.B., ..."
+\DeclareFieldFormat{labelnumberwidth}{#1.}
+\defbibenvironment{bibliography}
+  {\list
+     {\printtext[labelnumberwidth]{\printfield{labelprefix}\printfield{labelnumber}}}
+     {\setlength{\labelwidth}{\labelnumberwidth}%
+      \setlength{\leftmargin}{\labelwidth}%
+      \setlength{\labelsep}{\biblabelsep}%
+      \addtolength{\leftmargin}{\labelsep}%
+      \setlength{\itemsep}{\bibitemsep}%
+      \setlength{\parsep}{\bibparsep}}%
+   \renewcommand*{\makelabel}[1]{\hss##1}}
+  {\endlist}
+  {\item}
+\DeclareNameAlias{sortname}{family-given}
+\DeclareNameAlias{default}{family-given}
+\renewcommand*{\revsdnamepunct}{\addcomma}
+\renewcommand*{\bibinitdelim}{}
+\renewcommand*{\finalnamedelim}{\addcomma\addspace\bibstring{and}\space}
+\DeclareFieldFormat{extradate}{}   % no 2020a/2020b
+\DeclareFieldFormat[article,inbook,incollection,inproceedings,thesis,unpublished]{title}{#1}
+\DeclareFieldFormat[article]{volume}{\mkbibbold{#1}}
+\DeclareFieldFormat{pages}{#1}
+\DeclareFieldFormat{doi}{\url{https://doi.org/#1}}
+\renewbibmacro{in:}{\ifentrytype{article}{}{\printtext{\bibstring{in}\intitlepunct}}}
+\renewbibmacro*{volume+number+eid}{\printfield{volume}\setunit{\addcomma\space}\printfield{eid}}
 
 % ---- Links (load late) -------------------------------------------------
 \usepackage[hidelinks]{hyperref}

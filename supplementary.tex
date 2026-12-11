@@ -1,6 +1,9 @@
 % =====================================================================
-%  supplementary.tex  --  supplementary information (separate PDF)
+%  supplementary.tex  --  Supplemental information (Cell Press "Document S1")
 %  Figures and tables are numbered S1, S2, ...
+%  Cell Press legend title: "Figure S1. Title, related to Figure 1".
+%  Large tables (gene lists) go as separate Excel files; list their titles
+%  in sections/06-supplemental-information.tex.
 % =====================================================================
 \documentclass[11pt,a4paper]{article}
 \newif\ifsubmission \submissionfalse
@@ -11,22 +14,34 @@
 
 \renewcommand{\thefigure}{S\arabic{figure}}
 \renewcommand{\thetable}{S\arabic{table}}
-\renewcommand{\thesection}{S\arabic{section}}
 \renewcommand{\theequation}{S\arabic{equation}}
-\title{\textbf{Supplementary Information}\\[0.5em]\large Title of the manuscript}
+\title{\textbf{Supplemental information}\\[0.5em]\large Working title: Molecular programs of cell types and subcellular compartments in the human cerebellum}
 
 \begin{document}
 \maketitle
 
-\section{Supplementary methods}
-Extra detail that does not fit in the main text.
-
 \begin{figure}[htbp]
   \centering
   \includegraphics[width=0.5\linewidth]{example-image-b}
-  \caption{\textbf{Supplementary figure title.} Legend.}
-  \label{fig:s-example}
+  \caption{\textbf{\placeholder{Title}, related to Figure 1.}\\
+  \panel{A} \placeholder{Description, e.g.\ quality metrics per sample.}}
+  \label{fig:s-qc}
 \end{figure}
 
-\printbibliography
+\begin{table}[htbp]
+  \caption{\textbf{Donor information, related to Figure 1 and STAR Methods.}}
+  \label{tab:s-donors}
+  \centering\small
+  \begin{tabular}{llllll}
+    \toprule
+    Donor & Age (years) & Sex & PMI (h) & Cause of death & Region sampled \\
+    \midrule
+    \placeholder{D1} & & & & & \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% References cited only in the supplement must also be in the main
+% reference list (Cell Press). Print a list here only if needed:
+% \printbibliography
 \end{document}

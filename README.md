@@ -1,4 +1,31 @@
-# Manuscript template (LaTeX)
+# Spatial transcriptomics of the human cerebellum (manuscript)
+
+Target journal: **Cell** or **Neuron** (Cell Press research article). Made
+from the lab's manuscript template; the Cell Press set-up is described
+below, the general instructions follow.
+
+## Cell Press set-up
+
+| Item | Where | Limit |
+|---|---|---|
+| Summary | `sections/00-summary.tex` | one paragraph, 150 words |
+| Highlights, eTOC blurb, graphical abstract | `sections/00-submission-items.tex` | 3-4 x 85 characters; 50 words; 1200 x 1200 px |
+| Introduction, Results, Discussion (+ Limitations of the study) | `sections/01-03` | about 7,000 words in total for an Article (check the journal) |
+| Resource availability | `sections/04-resource-availability.tex` | lead contact, materials, data and code |
+| Acknowledgments ... Declaration of generative AI | `sections/05-declarations.tex` | |
+| Supplemental information titles | `sections/06-supplemental-information.tex` | full legends in `supplementary.tex` |
+| Main figures and legends | `sections/07-figures.tex` | after the references, one per page |
+| STAR Methods, Key resources table | `sections/08-star-methods.tex`, `tables/key-resources.tex` | no limit |
+
+- `python3 scripts/check-cellpress.py` counts the Summary, Highlights and
+  eTOC words and characters; the GitHub build runs it too and warns.
+- Citations print as superscript numbers in order of appearance and the
+  reference list follows the Cell Press format.
+- Grey text in brackets is outline still to be written (`\placeholder{}`).
+- Before submitting, check the current *Information for authors* of the
+  chosen journal (cell.com/cell/authors or cell.com/neuron/authors).
+
+# Using the template
 
 Template for writing a research paper in LaTeX on GitHub, with an automatic
 PDF build, a supplement, a response-to-reviewers letter and tracked-changes

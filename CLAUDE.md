@@ -29,4 +29,29 @@ Karolinska Institutet). Co-authors edit it through GitHub, Overleaf or locally.
 - Leave co-author comments (`\ab{...}`, `\todo{...}`) in place unless asked to
   resolve them.
 - Run `latexmk` after changes and fix any errors or undefined references.
-- Spelling: follow the journal's requirement (default British English).
+- Spelling: follow the journal's requirement. This paper: American English (Cell Press).
+
+## This paper: Cell or Neuron (Cell Press research article)
+- Topic: high-resolution spatial transcriptomics (Stereo-seq) of human
+  cerebellum; molecular programs extracted from the spatial data identify
+  cell types and subcellular compartments (nucleus, axons, dendrites) and
+  their signatures; likely a species comparison.
+- Structure (do not reorder): Summary (one paragraph, <=150 words),
+  Highlights (3-4, <=85 characters each), eTOC blurb (<=50 words),
+  graphical abstract; Introduction, Results (descriptive subheadings),
+  Discussion with "Limitations of the study"; Resource availability (lead
+  contact, materials, data and code); Acknowledgments, Author contributions,
+  Declaration of interests, Declaration of generative AI; Supplemental
+  information titles; References; Figures; STAR Methods (Key resources table,
+  Experimental model and study participant details, Method details,
+  Quantification and statistical analysis). Headings are unnumbered.
+- Run `python3 scripts/check-cellpress.py` after editing the Summary,
+  Highlights or eTOC blurb.
+- Citations: Cell Press numbered style. Write `\cite{key}` before the full
+  stop; it prints a superscript number after the punctuation.
+- Figures in text: "(Figure 1A)", "(Figures 1B and S1C)" via
+  `\figref{fig:x}{A}` or `\cref{fig:x}A`. Legends: bold one-sentence title,
+  panels as `\panel{A}`, define n, error bars and tests, end with "See also
+  Figure S1." Supplemental legends: "Figure S1. Title, related to Figure 1."
+- `\placeholder{...}` marks outline text still to be written. Never fill it
+  with invented results, numbers or references; ask the authors.
